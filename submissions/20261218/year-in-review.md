@@ -20,7 +20,7 @@ Design a **Year in Review** feature for a running app with **5 million users** a
   * **Controlled token spend** (avoiding wasted inference on dormant users).
   * **High availability** even during a third-party LLM provider outage.
 * **Back-of-the-Envelope Token Estimate:**
-  * ~500 input tokens (system prompt + style examples + user stats) and ~200 output tokens per story.
+  * \~500 input tokens (system prompt + style examples + user stats) and \~200 output tokens per story.
   * Worst-case full generation (all 5M users): **2.5B input tokens** + **1.0B output tokens**.
 
 ## 2. Decide
@@ -77,7 +77,7 @@ Use a **hybrid approach**:
 * **Preventing Early Access:** Store a `release_at_utc` timestamp (the user's local midnight converted to UTC) alongside every precomputed record. Enforce `now_utc >= release_at_utc` on the **server-side API Gateway** so users cannot unlock their Year in Review early by changing their phone's clock.
 
 ### 4. How much will the stories cost? Make a rough estimate, and tell me how you'd bring it down.
-Assuming ~500 input tokens and ~200 output tokens per runner, generating all 5M stories online would consume **2.5B input tokens** and **1.0B output tokens** (with output tokens typically costing **2–4× more** than input tokens). Using a small, efficient model tier (~\$0.20–\$1.00 per 1M tokens blended), raw full-catalog online generation would run into the thousands of dollars.
+Assuming \~500 input tokens and \~200 output tokens per runner, generating all 5M stories online would consume **2.5B input tokens** and **1.0B output tokens** (with output tokens typically costing **2–4× more** than input tokens). Using a small, efficient model tier (\~\$0.20–\$1.00 per 1M tokens blended), raw full-catalog online generation would run into the thousands of dollars.
 
 **Four ways to bring the cost down:**
 1. **Skip dormant users:** Hybrid on-demand generation eliminates upfront spend on inactive accounts (often 40–60% of the base).
